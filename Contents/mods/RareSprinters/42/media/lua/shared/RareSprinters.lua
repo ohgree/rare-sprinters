@@ -14,6 +14,11 @@ end
 
 local applySprinterPercentage = function()
     local target = SandboxVars.RareSprinters.Percentage
+
+    if target <= 0 then
+        return
+    end
+
     local minute = math.floor(getGameTime():getWorldAgeHours() * 60)
 
     getSandboxOptions():set("ZombieLore.SprinterPercentage", percentageForMinute(target, minute))

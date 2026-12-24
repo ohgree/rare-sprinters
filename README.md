@@ -8,9 +8,9 @@ It runs in single player and on multiplayer servers.
 
 1. Enable Rare Sprinters in the mod list.
 2. In the sandbox settings, set Zombie Lore > Speed to Random.
-3. Open the Rare Sprinters page and set Sprinter Percentage. The default is 0.2.
+3. Open the Rare Sprinters page and set Sprinter Percentage.
 
-The mod takes over the vanilla Random Sprinter Amount while it is enabled, so a value entered there has no effect.
+The default is 0, which turns the mod off and leaves the vanilla Random Sprinter Amount in charge. Any value above 0 replaces the vanilla amount, so the two do not add up. For 5.2% enter 5.2 here.
 
 On a dedicated server, add the Workshop item ID to `WorkshopItems`, add `\RareSprinters` to `Mods`, and set the rate in the server's sandbox file.
 
