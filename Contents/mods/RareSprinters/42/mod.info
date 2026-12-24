@@ -1,0 +1,6 @@
+name=Rare Sprinters
+id=RareSprinters
+description=Sets the share of sprinters as a decimal percentage, so rates below 1% such as one in 500 are possible.
+author=ohgree
+modversion=1.0.0
+versionMin=42.15.0

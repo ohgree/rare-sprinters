@@ -1,0 +1,5 @@
+{
+    "Sandbox_RareSprinters": "Rare Sprinters",
+    "Sandbox_RareSprinters_Percentage": "스프린터 비율 (%)",
+    "Sandbox_RareSprinters_Percentage_tooltip": "전체 좀비 중 스프린터의 비율입니다. 소수를 쓸 수 있어 0.2는 500마리 중 1마리입니다.\n좀비 속도가 무작위여야 적용됩니다. 기본 무작위 스프린터 수 설정을 대체합니다."
+}

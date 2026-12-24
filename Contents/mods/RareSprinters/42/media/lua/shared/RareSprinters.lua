@@ -1,0 +1,23 @@
+local GOLDEN_RATIO_FRACTION = 0.6180339887498949
+
+local percentageForMinute = function(target, minute)
+    local whole = math.floor(target)
+    local fraction = target - whole
+    local phase = (minute * GOLDEN_RATIO_FRACTION) % 1
+
+    if phase < fraction then
+        return whole + 1
+    end
+
+    return whole
+end
+
+local applySprinterPercentage = function()
+    local target = SandboxVars.RareSprinters.Percentage
+    local minute = math.floor(getGameTime():getWorldAgeHours() * 60)
+
+    getSandboxOptions():set("ZombieLore.SprinterPercentage", percentageForMinute(target, minute))
+end
+
+Events.EveryOneMinute.Add(applySprinterPercentage)
+Events.OnInitGlobalModData.Add(applySprinterPercentage)

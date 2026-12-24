@@ -1,0 +1,5 @@
+{
+    "Sandbox_RareSprinters": "Rare Sprinters",
+    "Sandbox_RareSprinters_Percentage": "Sprinter Percentage",
+    "Sandbox_RareSprinters_Percentage_tooltip": "Percentage of zombies that are Sprinters. Decimals work, so 0.2 means one in 500.\nNeeds Zombie Speed set to Random. Replaces the vanilla Random Sprinter Amount."
+}
