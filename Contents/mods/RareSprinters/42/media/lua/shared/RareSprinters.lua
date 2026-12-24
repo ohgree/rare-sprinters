@@ -1,9 +1,7 @@
 local GOLDEN_RATIO_FRACTION = 0.6180339887498949
 
--- The vanilla sprinter percentage is a whole number, so a decimal target is
--- met by alternating between its two neighbouring whole values each minute.
--- Stepping the phase by the golden ratio's fractional part spaces the higher
--- minutes evenly and makes their share equal the target's fractional part.
+-- The vanilla percentage only takes whole numbers. Stepping by the golden
+-- ratio's fractional part spreads the rounded-up minutes evenly.
 local percentageForMinute = function(target, minute)
     local whole = math.floor(target)
     local fraction = target - whole
