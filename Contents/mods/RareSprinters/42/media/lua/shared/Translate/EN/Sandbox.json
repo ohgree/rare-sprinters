@@ -1,5 +1,5 @@
 {
     "Sandbox_RareSprinters": "Rare Sprinters",
     "Sandbox_RareSprinters_Percentage": "Sprinter Percentage",
-    "Sandbox_RareSprinters_Percentage_tooltip": "Percentage of zombies that are Sprinters. Decimals work, so 0.2 means one in 500.\nAt 0 the mod is off and the vanilla Random Sprinter Amount applies. Above 0 this value replaces it.\nNeeds Zombie Speed set to Random."
+    "Sandbox_RareSprinters_Percentage_tooltip": "Percentage of zombies that are Sprinters. Decimals work, so 0.2 means one in 500.\nAt 0 the mod is off and the vanilla Random Sprinter Amount applies. Above 0 this value replaces it.\nNeeds Speed under Zombie Lore set to Random."
 }
