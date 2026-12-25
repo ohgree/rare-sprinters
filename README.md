@@ -31,3 +31,5 @@ Because the rate holds only on average, a group of zombies created in the same m
 ## Layout
 
 `Contents/mods/RareSprinters` is the mod. The repository root is the Workshop item folder, so the game's Workshop uploader can publish it once the folder is placed in `Zomboid/Workshop/`.
+
+`preview.png` is the Workshop thumbnail, a grid of 500 dots with one in red. `python3 tools/draw_preview.py` redraws it and needs `rsvg-convert` from librsvg.
