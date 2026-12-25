@@ -26,4 +26,4 @@ The rate holds on average. Zombies created in the same minute share one of the t
 
 ## Development
 
-`python3 tools/draw_preview.py` redraws `preview.png` and needs `rsvg-convert`.
+`python3 tools/draw_preview.py` redraws the Workshop `preview.png` and the mod's `poster.png` and `icon.png`. It needs `rsvg-convert`.

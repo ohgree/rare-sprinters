@@ -1,52 +1,58 @@
 import subprocess
-import sys
 from pathlib import Path
 
-SIZE = 256
-COLUMNS = 25
-ROWS = 20
-PITCH = 8
-DOT_RADIUS = 2.2
-GRID_TOP = 30
-SPRINTER = (17, 7)
-SPRINTER_RADIUS = 2.8
-GLOW_RADIUS = 15
+ROOT = Path(__file__).parent.parent
+MOD = ROOT / "Contents" / "mods" / "RareSprinters" / "42"
 
 BACKGROUND = "#15171a"
 CROWD = "#474f46"
 RED = "#ff3b30"
 TEXT = "#ebe8e1"
 
+GLOW = f'<defs><radialGradient id="glow"><stop offset="0" stop-color="{RED}" stop-opacity="0.55"/><stop offset="1" stop-color="{RED}" stop-opacity="0"/></radialGradient></defs>'
 
-def draw() -> str:
-    left = (SIZE - (COLUMNS - 1) * PITCH) / 2
+
+def grid(size, columns, rows, pitch, top, radius, sprinter, sprinter_radius, glow_radius):
+    left = (size - (columns - 1) * pitch) / 2
     crowd = "".join(
-        f'<circle cx="{left + column * PITCH}" cy="{GRID_TOP + row * PITCH}" r="{DOT_RADIUS}" fill="{CROWD}"/>'
-        for row in range(ROWS)
-        for column in range(COLUMNS)
-        if (column, row) != SPRINTER
+        f'<circle cx="{left + column * pitch}" cy="{top + row * pitch}" r="{radius}" fill="{CROWD}"/>'
+        for row in range(rows)
+        for column in range(columns)
+        if (column, row) != sprinter
     )
-    x = left + SPRINTER[0] * PITCH
-    y = GRID_TOP + SPRINTER[1] * PITCH
+    x = left + sprinter[0] * pitch
+    y = top + sprinter[1] * pitch
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" height="{SIZE}" viewBox="0 0 {SIZE} {SIZE}">
-<defs><radialGradient id="glow"><stop offset="0" stop-color="{RED}" stop-opacity="0.55"/><stop offset="1" stop-color="{RED}" stop-opacity="0"/></radialGradient></defs>
-<rect width="{SIZE}" height="{SIZE}" fill="{BACKGROUND}"/>
-{crowd}
-<circle cx="{x}" cy="{y}" r="{GLOW_RADIUS}" fill="url(#glow)"/>
-<circle cx="{x}" cy="{y}" r="{SPRINTER_RADIUS}" fill="{RED}"/>
-<text x="{SIZE / 2}" y="222" text-anchor="middle" font-family="Helvetica Neue" font-weight="bold" font-size="20" letter-spacing="1.5" fill="{TEXT}">RARE SPRINTERS</text>
-</svg>"""
+    return (
+        f'<rect width="{size}" height="{size}" fill="{BACKGROUND}"/>'
+        f"{crowd}"
+        f'<circle cx="{x}" cy="{y}" r="{glow_radius}" fill="url(#glow)"/>'
+        f'<circle cx="{x}" cy="{y}" r="{sprinter_radius}" fill="{RED}"/>'
+    )
 
 
-def main() -> None:
-    output = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent.parent / "preview.png"
+def svg(size, body):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">{GLOW}{body}</svg>'
 
+
+def poster():
+    title = f'<text x="128" y="222" text-anchor="middle" font-family="Helvetica Neue" font-weight="bold" font-size="20" letter-spacing="1.5" fill="{TEXT}">RARE SPRINTERS</text>'
+
+    return svg(256, grid(256, 25, 20, 8, 30, 2.2, (17, 7), 2.8, 15) + title)
+
+
+def icon():
+    return svg(64, grid(64, 5, 5, 11, 10, 3.2, (3, 1), 3.8, 13))
+
+
+def render(image, pixels, output):
     subprocess.run(
-        ["rsvg-convert", "-w", str(SIZE), "-h", str(SIZE), "-o", str(output)],
-        input=draw().encode(),
+        ["rsvg-convert", "-w", str(pixels), "-h", str(pixels), "-o", str(output)],
+        input=image.encode(),
         check=True,
     )
 
 
-main()
+render(poster(), 256, ROOT / "preview.png")
+render(poster(), 512, MOD / "poster.png")
+render(icon(), 64, MOD / "icon.png")
