@@ -1,7 +1,7 @@
 version=1
 id=3862790978
 title=Rare Sprinters - Spawn rates below 1%
-description=Sets the sprinter rate as a decimal percentage, so rates below 1% work. For example, A value of 0.2 means one zombie in 500.
+description=Sets the sprinter rate as a decimal percentage, so rates below 1% work. For example, a value of 0.2 means one zombie in 500.
 description=
 description=The vanilla Random Sprinter Amount only takes whole numbers, which makes 1% its lowest rate above zero.
 description=
