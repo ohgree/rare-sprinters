@@ -1,0 +1,24 @@
+version=1
+id=3862790978
+title=Rare Sprinters - Spawn rates below 1%
+description=Sets the sprinter rate as a decimal percentage, so rates below 1% work. For example, A value of 0.2 means one zombie in 500.
+description=
+description=The vanilla Random Sprinter Amount only takes whole numbers, which makes 1% its lowest rate above zero.
+description=
+description=[h2]How to use[/h2]
+description=[olist]
+description=[*]Enable Rare Sprinters.
+description=[*]In the sandbox settings, set Speed under Zombie Lore to Random.
+description=[*]On the Rare Sprinters page, set Sprinter Percentage.
+description=[/olist]
+description=The default is 0, which leaves the mod off. Any value above 0 replaces the vanilla Random Sprinter Amount.
+description=
+description=[h2]Compatibility[/h2]
+description=Tested on build 42.23.
+description=
+description=While its value is above 0, the mod overwrites Random Sprinter Amount every in-game minute, so another mod that changes that setting will not keep its value.
+description=
+description=[h2]Source[/h2]
+description=[url=https://github.com/ohgree/rare-sprinters]GitHub[/url], MIT license.
+tags=Build 42;Balance;Misc
+visibility=public
